@@ -154,6 +154,7 @@ Humanizer follows the sample's rhythm, word choice, punctuation, and deliberate 
 <details>
 <summary>Show release notes</summary>
 
+- **2.11.3** - Added `scripts/build-skill-zip.py`, which packs `SKILL.md` into `dist/humanizer.zip` as a `humanizer/` folder that Claude accepts as a skill upload. No change to the 35 patterns.
 - **2.11.2** - Removed the plugin symlink and separate Claude Desktop package. Current Claude Code loads the root `SKILL.md` directly, so GitHub's source ZIP now works in Claude Desktop. No change to the 35 patterns.
 - **2.11.1** - Added a Claude Desktop-ready release package with one regular `humanizer/SKILL.md` file. GitHub's source archive still keeps the plugin symlink (fixes #224). No change to the 35 patterns.
 - **2.11.0** - Rewrote all repo guidance, descriptions, checks, and skill instructions in Plain Language. Kept all 35 patterns and their behavior.
@@ -204,6 +205,19 @@ Claude Code 2.1.142 or newer can install the plugin instead:
 
 The plugin command is `/humanizer:humanizer`.
 
-In Claude Desktop, download this repository as a ZIP and upload it as a skill.
+### Add Humanizer to Claude as a skill
+
+Claude accepts a skill as a ZIP that holds one folder with `SKILL.md` inside. Build that ZIP:
+
+```bash
+python3 scripts/build-skill-zip.py
+```
+
+The script writes `dist/humanizer.zip`, which contains `humanizer/SKILL.md` and `humanizer/LICENSE`. Upload the file:
+
+- **Claude on the web:** Settings, then Capabilities, then Skills, then upload the ZIP.
+- **Claude Desktop:** open the skill settings and upload the same ZIP.
+
+Claude then lists Humanizer as a skill and calls it when you ask for a rewrite. To update the skill later, build the ZIP again and upload the new file.
 
 For a manual install, copy `SKILL.md` into the agent's skill folder.
